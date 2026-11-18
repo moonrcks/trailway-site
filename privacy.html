@@ -21,9 +21,9 @@
 <body>
 <main>
   <h1>Trailway Privacy Policy</h1>
-  <p class="muted">Effective November 5, 2026</p>
+  <p class="muted">Effective November 18, 2026</p>
 
-  <p>Trailway (“the app”) plans routes on Ohio's bike paths, trails and sidewalks and records your bike rides, walks and runs (together, “rides” below). This policy explains what the app stores, what leaves your device, and the choices you have. Trailway has no ads, no analytics and no tracking. It has no app server of its own: what you share is stored in Apple's iCloud, as described below.</p>
+  <p>Trailway (“the app”) plans routes on bike paths, trails and sidewalks in the areas it covers (Ohio, Pennsylvania, Oregon, Florida and Brussels) and records your bike rides, walks and runs (together, “rides” below). This policy explains what the app stores, what leaves your device, and the choices you have. Trailway has no ads, no third-party analytics and no tracking. It has no app server of its own: what you share is stored in Apple's iCloud, as described below.</p>
 
   <h2>Stored on your iPhone</h2>
   <p>Your rides (GPS track, times, speed, elevation, heart rate and calories), saved routes, profile details (including date of birth, height, weight and emergency contact), your phone number if you add one, your Safety settings (the Trailway riders you chose as emergency contacts), bikes and gear are stored on your iPhone, inside the app. If you also use Trailway on a Mac, your saved routes sync between your devices through your own private iCloud storage, which only you can access; nothing else syncs. Your password is stored only as a salted hash in your iCloud Keychain, which is end-to-end encrypted and available only on your own Apple devices, so you can sign in on them. Deleting the app deletes the information stored in it.</p>
@@ -41,15 +41,17 @@
   <p>Social features use Trailway's public iCloud (CloudKit) database, operated by Apple. The following is stored there and visible to other Trailway riders:</p>
   <table>
     <tr><th>What</th><th>When</th></tr>
-    <tr><td>Username</td><td>Always, so usernames stay unique</td></tr>
+    <tr><td>Username</td><td>Always, so usernames stay unique. If you change your username (at most once a month), other riders see the new one, and the one you signed up with stays linked to your account so your posts, follows and messages stay with you</td></tr>
     <tr><td>Profile: display name, photo, bio, hometown, riding style, ride and mile totals</td><td>Unless you set your profile to “Only me”</td></tr>
     <tr><td>Who you follow</td><td>When you follow someone</td></tr>
     <tr><td>A shared ride: title, date, distance, time, speed, elevation, calories, caption, up to 4 photos, the full route, including where you start and end (unless you choose to hide 10% of its length, up to 300 m, at each end, or to show no map at all), and, if you include them, the bike, gear and songs from the ride, and the riders you tag as riding with you</td><td>Only when you share that ride</td></tr>
+    <tr><td>Groups you start or join: the group's name, description and picture, and who's a member, owner, admin or moderator</td><td>When you create or join a group</td></tr>
     <tr><td>Likes and comments (riders can see who liked a post)</td><td>When you post them</td></tr>
     <tr><td>A live ride: your current position, the path so far, distance, speed and ride time</td><td>Only while you share a ride live (see Live rides)</td></tr>
     <tr><td>Direct messages</td><td>When you send them. Messages are end-to-end encrypted on your iPhone: only you and the rider you write to can read them. If you report a message, its text is sent with the report so it can be reviewed.</td></tr>
   </table>
   <p>With <strong>Post automatically</strong> on (Settings → Social &amp; privacy), each ride you record over a quarter mile is shared when it ends, with its full route, including where you start and end. Choose <strong>Ask each time</strong> or <strong>Don't post</strong> to share rides only when you decide to.</p>
+  <p><strong>Leaderboards</strong> (Social → Leaderboards) rank riders by the activities they've shared from public profiles. To stay off them, turn off Show me on leaderboards in Settings → Social &amp; privacy.</p>
   <p>Reports you send are visible only to the developer, for review. Heart rate and other Health data are never included in shared or live rides. Your email address is never shared.</p>
 
   <h2>Phone number and Find friends</h2>
@@ -61,6 +63,9 @@
   <p>If you turn on <strong>Share my location on every ride</strong> (Settings → Safety), each ride is shared the same way with just your emergency contacts: their usernames are stored with the live ride so they can find it in Social → Live now, and Apple notifies them when you start. Followers don't see it unless you also share the ride live. You can stop for one ride with the Live button.</p>
   <p>The live ride is deleted when the ride ends, and the link stops working. If Trailway closes before the ride ends, it is deleted the next time you open the app, and the web map stops showing a position after 30 minutes without an update.</p>
 
+  <h2>Apple Intelligence</h2>
+  <p>Trailway's Apple Intelligence features are off unless you turn them on (Settings → Apple Intelligence, on devices that support it). They run entirely on your device, using Apple's on-device model: suggested names for activities, planning a route from a sentence, answers to questions about your journal, short explanations of historical markers, a spoken briefing at the start of a planned route, and hazard reports in your own words. What you type or say to them, and what they write, is not sent to Apple, the developer or anyone else. Places you name when planning a route are looked up with Apple Maps, like any search, and a hazard report still carries only its type.</p>
+
   <h2>Fall detection and safety alerts</h2>
   <p>If you turn on Fall detection (Settings → Safety), Trailway uses your iPhone's motion sensor during bike rides (not walks or runs) to notice a hard impact followed by you stopping. Motion data is processed on your iPhone and is never stored or sent. Trailway then asks whether you're OK. If you don't answer within 30 seconds, it sends each of your emergency contacts (up to five Trailway riders you choose) an end-to-end encrypted Trailway message with the time, your location and a live link, shares the rest of the ride live with them, and stores a small alert in iCloud for each (your username, theirs and a short note) so Apple can notify them. A test alert from Settings sends the same kind of message and notification, without a location. Fall detection does not contact emergency services.</p>
 
@@ -68,7 +73,10 @@
   <ul>
     <li><strong>OpenStreetMap (Overpass API)</strong> receives a map area to download local streets and trails for route planning.</li>
     <li><strong>Apple Maps</strong> receives points along a route to fill in street directions and place searches.</li>
-    <li><strong>National Weather Service</strong>, <strong>Iowa Environmental Mesonet</strong> (radar tiles), <strong>USGS</strong> (topographic tiles) and <strong>Ohio DOT OHGO</strong> (traffic cameras and road work) receive the map area you're viewing.</li>
+    <li><strong>National Weather Service</strong>, <strong>Iowa Environmental Mesonet</strong> (radar tiles), <strong>USGS</strong> (topographic tiles, and elevations along a route) and <strong>Ohio DOT OHGO</strong> (traffic cameras and road work) receive the map area you're viewing or points along a route. <strong>Oregon DOT</strong> (TripCheck cameras, incidents and road work) and <strong>Florida DOT</strong> (road work) are downloaded for the whole state, so they receive nothing about where you are.</li>
+    <li><strong>Open-Meteo</strong> receives a location rounded to about 100 meters (the start of a route) to forecast air quality and pollen.</li>
+    <li><strong>TomTom</strong> receives points on the streets of a route you plan or ride, and the map area you're viewing when the Live traffic layer is on, to show live traffic. No account or device identifier is sent with them.</li>
+    <li><strong>Wikipedia</strong> receives a historical marker's name and position, to find an article about it, when you open a marker that has no text of its own, or pass one during a ride. Read aloud speaks markers on your device.</li>
     <li><strong>Apple Music</strong>, only if you allow it: Trailway reads what's playing during a ride to save the song list with the ride on your iPhone.</li>
     <li><strong>Adding music by hand</strong>: when you add a song or podcast episode to a ride, your search goes to Apple's public music and podcast catalog. A link you paste goes to Spotify or YouTube to look up its title, or for any other link, Trailway loads that page to read its title.</li>
     <li><strong>Spotify</strong>, only if you connect it: Trailway reads what's playing and your recently played songs during rides, and sends play, pause and skip commands. Song lists stay with your rides on your iPhone.</li>
@@ -81,16 +89,20 @@
 
   <h2>The developer</h2>
   <p>The developer can see the list of Trailway usernames and when each account was created, along with public profiles, and receives an email at trailwayapp@gmail.com when someone creates an account. That email is sent by a scheduled GitHub job through Gmail and includes the new username, when it was created, and the display name and hometown if the profile is public. It never includes your email address, rides, location or messages.</p>
+  <p>To help find and fix problems, each device you're signed in on also saves a small diagnostics record to Trailway's iCloud database that only the developer can read: the app, iOS and device model; whether iCloud, Social and notifications are working; which permissions Trailway has (location, Apple Health, notifications, Motion &amp; Fitness); how many activities are on the device; when you last opened Trailway; and the last few error messages the app showed you (ten at most, from the past 30 days). It never includes your rides, routes, places, Health readings, posts or messages. It is updated at most every few hours and deleted when you delete your account.</p>
+  <p>Crash and performance reports that iOS gives Trailway stay on your device (Settings → Troubleshooting). They are sent only if you choose to share them, and only to whoever you share them with.</p>
 
   <h2>Your choices</h2>
   <ul>
-    <li>Hide your profile from Social: Settings → Social &amp; privacy → Only me.</li>
+    <li>Hide your profile from Social: Settings → Social &amp; privacy → Only me. Stay off leaderboards: Settings → Social &amp; privacy → Show me on leaderboards.</li>
+    <li>Change your username: Settings → Account → Username (once a month).</li>
+    <li>Turn Apple Intelligence features on or off: Settings → Apple Intelligence.</li>
     <li>Delete a shared ride: open it and choose Delete.</li>
     <li>Block or report a rider or post from its menu.</li>
     <li>Stop sharing a ride live: Live → Stop sharing live during the ride. Ending the ride stops it too.</li>
     <li>Change your emergency contacts, location sharing or fall detection: Settings → Safety.</li>
     <li>Remove your phone number: Settings → Social &amp; privacy → Phone number → Remove my number. Stop Find friends from reading your contacts: the Settings app → Trailway → Contacts.</li>
-    <li>Delete your account: Settings → Account → Delete account. This removes your account, your Social profile, shared rides, follows, likes, comments, sent messages, live rides, safety alerts and phone number, and frees your username.</li>
+    <li>Delete your account: Settings → Account → Delete account. This removes your account, your Social profile, shared rides, follows, likes, comments, sent messages, live rides, safety alerts, phone number and diagnostics, and frees your username.</li>
     <li>Export your rides as GPX files: Settings → Data &amp; storage.</li>
   </ul>
 
