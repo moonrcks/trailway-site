@@ -4,8 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A rider on Trailway</title>
-<meta property="og:title" content="Ride with me on Trailway">
-<meta property="og:description" content="Follow my rides, walks and runs on Trailway.">
+<meta name="apple-itunes-app" content="app-id=6824684633">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trailway">
+<meta property="og:title" content="Join me on Trailway">
+<meta property="og:description" content="Bike rides, walks and runs on trails. Free on iPhone and Apple Watch.">
+<meta property="og:image" content="https://moonrcks.github.io/trailway-site/og.jpg">
+<meta property="og:url" content="https://moonrcks.github.io/trailway-site/rider.html">
+<meta name="twitter:card" content="summary_large_image">
 <style>
   :root { --bg: #f4eee1; --card: #fbf8f1; --fg: #23291f; --muted: #5a4332; --accent: #2d4a36; --on-accent: #f4eee1; --line: #e2d8c4; }
   @media (prefers-color-scheme: dark) { :root { --bg: #161b17; --card: #222923; --fg: #ede6d6; --muted: #cdb89a; --accent: #86b08d; --on-accent: #132017; --line: #343d35; } }
@@ -22,11 +28,11 @@
 <body>
 <main>
   <div class="card">
-    <p class="muted">Ride with me on Trailway</p>
+    <p class="muted">Join me on Trailway</p>
     <h1 id="handle">A Trailway rider</h1>
-    <p class="muted">Paths and trails, planned and tracked.</p>
-    <a id="open" class="button primary" href="trailway://">Open in Trailway</a>
-    <a class="button secondary" href="./#get">Get Trailway</a>
+    <p class="muted">Bike rides, walks and runs on trails. Free, with no ads.</p>
+    <a class="button primary" href="https://apps.apple.com/us/app/trailway/id6824684633">Get Trailway free</a>
+    <a id="open" class="button secondary" href="trailway://">I have it: open profile</a>
   </div>
 </main>
 <script>
@@ -35,6 +41,7 @@
   if (/^[a-z0-9_.]{3,20}$/.test(u)) {
     document.getElementById("handle").textContent = "@" + u;
     document.getElementById("open").href = "trailway://rider/" + u;
+    document.querySelector('meta[name="apple-itunes-app"]').content = "app-id=6824684633, app-argument=trailway://rider/" + u;
     document.title = "@" + u + " on Trailway";
   }
 </script>
