@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trailway for Android: join the waitlist</title>
+<meta name="description" content="Trailway is on iPhone today. Leave your email and we'll tell you when the Android app is ready.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Trailway">
+<meta property="og:title" content="Trailway for Android: join the waitlist">
+<meta property="og:description" content="Free app for bike rides, walks and runs on trails and protected paths. Leave your email to hear when it comes to Android.">
+<meta property="og:image" content="https://moonrcks.github.io/trailway-site/og.jpg">
+<meta property="og:url" content="https://moonrcks.github.io/trailway-site/android.html">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg: #f4eee1; --card: #fbf8f1; --fg: #23291f; --muted: #5a4332; --accent: #2d4a36; --line: #e2d8c4; --bad: #9c3d2a; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #161b17; --card: #222923; --fg: #ede6d6; --muted: #cdb89a; --accent: #86b08d; --line: #343d35; --bad: #e08b74; } }
+  body { background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 32px 16px 48px; }
+  main { max-width: 560px; margin: 0 auto; }
+  h1 { font: 700 1.9rem/1.2 ui-serif, Georgia, serif; margin: 0 0 6px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  .hero { width: 100%; height: auto; border-radius: 16px; margin: 16px 0 8px; }
+  form, .done { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; margin: 18px 0; }
+  label { display: block; font-weight: 600; margin: 0 0 6px; }
+  input, select { width: 100%; box-sizing: border-box; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 0 0 14px; }
+  button { width: 100%; font-family: inherit; font-size: 1.05rem; font-weight: 600; padding: 15px; border: 0; border-radius: 999px; background: var(--accent); color: var(--bg); cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .error { color: var(--bad); margin: 10px 0 0; min-height: 1.6em; }
+  .small { font-size: .9rem; }
+  .done { display: none; text-align: center; }
+  footer { margin-top: 32px; font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trailway for Android</h1>
+  <p class="muted">Trailway plans bike rides, walks and runs on trails and protected paths, with no ads and no tracking. It's on iPhone today. Leave your email and we'll tell you when it's on Android.</p>
+  <img class="hero" src="og.jpg" width="1200" height="675" alt="Trailway on three iPhones: starting a ride, Where am I? with a trail mile marker and Call 911, and the route map.">
+
+  <form id="waitlist" novalidate>
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+    <label for="area">Where do you ride, walk or run? <span class="muted">(optional)</span></label>
+    <select id="area" name="area">
+      <option value="">Choose one</option>
+      <option>Ohio</option><option>Pennsylvania</option><option>Michigan</option><option>Wisconsin</option>
+      <option>Minnesota</option><option>New York</option><option>New Jersey</option><option>Illinois</option>
+      <option>Florida</option><option>Oregon</option><option>Brussels</option><option>Somewhere else</option>
+    </select>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <button type="submit" id="send">Tell me when it's ready</button>
+    <p class="error" id="error" role="alert"></p>
+    <p class="small muted">One email when Trailway comes to Android, and nothing else. Your email is only used for that and is never shared or sold. To be taken off the list, email <a href="mailto:trailwayapp@gmail.com?subject=Android%20waitlist">trailwayapp@gmail.com</a>. See the <a href="privacy.html#waitlist">privacy policy</a>.</p>
+    <noscript><p>This form needs JavaScript. You can also email <a href="mailto:trailwayapp@gmail.com?subject=Android%20waitlist">trailwayapp@gmail.com</a> with the subject “Android waitlist”.</p></noscript>
+  </form>
+
+  <div class="done" id="done" role="status">
+    <h2 style="font: 700 1.3rem/1.3 ui-serif, Georgia, serif; margin: 4px 0 6px;">You're on the list</h2>
+    <p class="muted" id="done-text">We'll email you when Trailway is on Android.</p>
+  </div>
+
+  <p>Have an iPhone? <a href="https://apps.apple.com/app/apple-store/id6824684633?pt=129635211&amp;mt=8&amp;ct=androidwaitlist">Get Trailway free on the App Store</a>.</p>
+
+  <footer class="muted"><a href="./">Trailway</a> · <a href="privacy.html">Privacy policy</a></footer>
+</main>
+<script>
+  const form = document.getElementById("waitlist");
+  const error = document.getElementById("error");
+  const send = document.getElementById("send");
+  // Where the link came from, such as ?from=app (the app's share button) or ?from=x (a post).
+  const from = (new URLSearchParams(location.search).get("from") || "site").slice(0, 40);
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    error.textContent = "";
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email)) { error.textContent = "That email address doesn't look right."; form.email.focus(); return; }
+    send.disabled = true; send.textContent = "Adding you…";
+    try {
+      const response = await fetch("https://trailway-relay.trailway.workers.dev/waitlist", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email, area: form.area.value, from, website: form.website.value }),
+      });
+      const answer = await response.json().catch(() => ({}));
+      if (!response.ok || !answer.ok) throw new Error(answer.error || "Something went wrong. Try again in a minute.");
+      if (answer.already) document.getElementById("done-text").textContent = "You were already on it. We'll email you when Trailway is on Android.";
+      form.style.display = "none";
+      document.getElementById("done").style.display = "block";
+    } catch (e) {
+      error.textContent = e.message && !/fetch|network/i.test(e.message) ? e.message : "Couldn't reach Trailway. Check your connection and try again.";
+      send.disabled = false; send.textContent = "Tell me when it's ready";
+    }
+  });
+</script>
+</body>
+</html>
